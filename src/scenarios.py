@@ -46,6 +46,15 @@ def combine_alleles(paternal_state: dict[str, int], maternal_state: dict[str, in
     return combined
 
 
+def apply_deletion(state: dict[str, int], config: dict[str, int]) -> dict[str, int]:
+    """A deleted region is physically absent: every gene on that allele is off."""
+    if config.get('PWS_IC_deleted'):
+        state = dict(state)
+        for gene in GENE_NODES:
+            state[gene] = 0
+    return state
+
+
 def run_scenario(name: str) -> tuple[dict[str, int], dict[str, int], dict[str, int]]:
     """
     Run a single scenario by name.
@@ -62,12 +71,8 @@ def run_scenario(name: str) -> tuple[dict[str, int], dict[str, int], dict[str, i
     mat_state, _ = mat_net.run_to_steady_state()
 
     # When a region is deleted, all genes on that allele are physically absent
-    if pat_config['PWS_IC_deleted']:
-        for gene in GENE_NODES:
-            pat_state[gene] = 0
-    if mat_config['PWS_IC_deleted']:
-        for gene in GENE_NODES:
-            mat_state[gene] = 0
+    pat_state = apply_deletion(pat_state, pat_config)
+    mat_state = apply_deletion(mat_state, mat_config)
 
     combined = combine_alleles(pat_state, mat_state)
     return pat_state, mat_state, combined

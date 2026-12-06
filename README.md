@@ -23,10 +23,12 @@ The model reproduces the expected expression pattern in all five scenarios:
 
 ![Scenario heatmap](results/scenario_heatmap.png)
 
-For PWS by paternal deletion, the Pareto front has exactly two points: no intervention leaves
-the full disease state (distance 8), and a single intervention, **demethylating the maternal
-PWS imprinting centre**, restores every gene (distance 0). In this model the imprinting centre is
-the one switch the whole locus hangs on, which is why no intermediate solutions exist.
+For PWS by paternal deletion, no intervention leaves the full disease state (distance 8 from
+healthy). The best single intervention, **demethylating the maternal PWS imprinting centre**,
+reactivates every PWS gene, but it is not a complete rescue (distance 1): in a deletion patient
+the maternal chromosome holds the only copy of UBE3A, and activating the maternal locus also
+switches on UBE3A-ATS, which silences it. The model reproduces the known risk of this
+therapeutic strategy, and no combination of interventions in it removes the trade-off.
 
 ![Pareto front](results/pareto_front.png)
 

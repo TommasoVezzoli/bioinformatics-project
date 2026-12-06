@@ -1,7 +1,7 @@
 """Perturbation evaluation framework for the PWS/AS Boolean network."""
 
 from .network import PWSBooleanNetwork
-from .scenarios import GENE_NODES, combine_alleles
+from .scenarios import GENE_NODES, apply_deletion, combine_alleles
 
 # Only computed nodes can be perturbed (not external parameters)
 PERTURBABLE_NODES = [
@@ -82,6 +82,8 @@ def evaluate_perturbation(
     # Simulate the unperturbed allele
     other_net = PWSBooleanNetwork(**other_config)
     other_state, _ = other_net.run_to_steady_state()
+    # Same rule as run_scenario: a deleted allele expresses nothing, UBE3A included.
+    other_state = apply_deletion(other_state, other_config)
 
     # Get unperturbed disease state to determine flip targets
     unperturbed = _get_unperturbed_disease_state(perturb_config)
@@ -92,6 +94,7 @@ def evaluate_perturbation(
     # Simulate the perturbed allele with pins
     perturbed_net = PWSBooleanNetwork(**perturb_config)
     perturbed_state, _ = perturbed_net.run_to_steady_state_with_pins(pinned)
+    perturbed_state = apply_deletion(perturbed_state, perturb_config)
 
     # Combine alleles
     if perturb_which_allele == 'maternal':

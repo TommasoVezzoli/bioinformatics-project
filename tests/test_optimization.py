@@ -25,14 +25,16 @@ def test_optimization():
     pareto = extract_pareto_front(pop)
     summarize_pareto_front(pareto)
 
-    # Verify: Pareto front should contain a perfect rescue with 1 perturbation
+    # Verify: one perturbation (demethylation) restores every PWS gene, but in the
+    # deletion case it also switches on maternal UBE3A-ATS, which silences the only
+    # remaining copy of UBE3A: distance 1, not 0.
     single_perts = [ind for ind in pareto if ind.fitness.values[1] == 1]
     assert len(single_perts) > 0, "Should find at least one single-perturbation solution"
 
     best_single = min(single_perts, key=lambda x: x.fitness.values[0])
     dist = best_single.fitness.values[0]
     nodes = decode_perturbation(best_single)
-    assert dist == 0, f"Best single perturbation should achieve perfect rescue, got dist={dist}"
+    assert dist == 1, f"Demethylation should leave only UBE3A wrong, got dist={dist}"
     assert 'PWS_IC_methylated' in nodes, (
         f"Best single perturbation should be PWS_IC_methylated, got {nodes}"
     )
