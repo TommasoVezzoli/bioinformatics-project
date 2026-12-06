@@ -9,6 +9,7 @@ wheels/
 # Virtual environments
 .venv
 
-.claude
-
-IMPLEMENTATION_SPEC_for_Claude_Code.md
+# Notebook and OS clutter
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store

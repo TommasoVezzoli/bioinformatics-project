@@ -1,7 +1,7 @@
 [project]
 name = "pws-boolean-project"
 version = "0.1.0"
-description = "Add your description here"
+description = "Boolean network model of the Prader-Willi / Angelman imprinting locus, with NSGA-II search for minimal rescuing perturbations"
 requires-python = ">=3.12"
 dependencies = [
     "deap>=1.4.4",
